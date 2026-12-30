@@ -63,8 +63,8 @@ Valores aceitos: species (DOG, CAT, OTHER), sex (MALE, FEMALE), size (SMALL, MED
 Alternativa pelo terminal, dentro desta pasta (ajuste o caminho do psql ao instalar):
 
 ```powershell
-& "D:\Program Files\PostgreSQL\18\bin\psql.exe" -h localhost -p 5432 -U aumigao -d aumigao -W -v ON_ERROR_STOP=1 -f .\schema.sql
-& "D:\Program Files\PostgreSQL\18\bin\psql.exe" -h localhost -p 5432 -U aumigao -d aumigao -W -v ON_ERROR_STOP=1 -f .\verify.sql
+& "C:\Program Files\PostgreSQL\18\bin\psql.exe" -h localhost -p 5432 -U aumigao -d aumigao -W -v ON_ERROR_STOP=1 -f .\schema.sql
+& "C:\Program Files\PostgreSQL\18\bin\psql.exe" -h localhost -p 5432 -U aumigao -d aumigao -W -v ON_ERROR_STOP=1 -f .\verify.sql
 ```
 
 O psql solicita a senha de forma interativa. Não a coloque na linha de comando, no README nem em commits.

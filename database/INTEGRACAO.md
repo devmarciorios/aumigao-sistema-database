@@ -1,18 +1,18 @@
 # Contrato de integração | Database e Backend
 
-A camada de dados é PostgreSQL. O backend deve consumir o schema deste diretório; a interface e as APIs ficam sob responsabilidade dos outros integrantes.
+A camada de dados é PostgreSQL. O backend deve consumir o schema deste diretório. A interface e as APIs ficam sob responsabilidade dos outros integrantes.
 
 ## Configuração
 
-| Variável do backend | Exemplo sem segredo |
-|---|---|
+| Variável do backend | Dados de Exemplo                         |
+|---|------------------------------------------|
 | DB_URL | jdbc:postgresql://localhost:5432/aumigao |
-| DB_USERNAME | aumigao |
-| DB_PASSWORD | definido no ambiente local, nunca no Git |
+| DB_USERNAME | aumigao                                  |
+| DB_PASSWORD | definido no ambiente local |
 
-Se o grupo usar Spring Boot/JPA, o mapeamento deve usar os nomes em inglês do SQL. IDs são BIGINT (Java Long), datas TIMESTAMPTZ (Instant ou OffsetDateTime), enums persistidos como strings. `neutered` e `vaccinated` devem usar Boolean anulável, e não boolean primitivo.
+O mapeamento deve usar os nomes em inglês do SQL. IDs são BIGINT, datas TIMESTAMPTZ, enums persistidos como strings. `neutered` e `vaccinated` devem usar Boolean anulável, e não boolean primitivo.
 
-Exemplo proposto para Hibernate que deve ser validado no modelo real do colega:
+Exemplo proposto para Hibernate (deve ser validado pelo Backend):
 
 ```java
 @JdbcTypeCode(SqlTypes.ARRAY)
@@ -20,9 +20,9 @@ Exemplo proposto para Hibernate que deve ser validado no modelo real do colega:
 private String[] imageUrls;
 ```
 
-A primeira imagem representa a capa. O backend valida também URLs não vazias e admissíveis, autenticação, autorização e dados de entrada. O banco reforça a integridade com NOT NULL, CHECK e UNIQUE. Não enviar password_hash em respostas da API e nunca armazenar senha em texto puro.
+O backend valida também URLs não vazias e admissíveis, autenticação, autorização e dados de entrada. O banco reforça a integridade com NOT NULL, CHECK e UNIQUE. Não enviar password_hash em respostas da API e nunca armazenar senha em texto puro.
 
-Adotados devem permanecer no banco com status ADOPTED; o catálogo público filtra apenas AVAILABLE. O endpoint DELETE não deve ser usado para representar adoção. A política de remoção de registros adotados deve ser acordada com o grupo; o schema não bloqueia o DELETE administrativo.
+Animais adotados devem permanecer no banco com status ADOPTED; o catálogo público filtra apenas AVAILABLE. O endpoint DELETE não deve ser usado para representar adoção. As regras de remoção de registros adotados deve ser acordada com o grupo; o schema não bloqueia o DELETE administrativo.
 
 ## Inicialização
 
@@ -30,7 +30,7 @@ Escolham um único mecanismo de inicialização. Opção 1: executar o schema ex
 
 ## Git
 
-Quando o repositório estiver disponível, criar uma branch própria a partir da branch de desenvolvimento definida pelo grupo (ex.: `feature/database`). Adicionar apenas os arquivos desta entrega em uma pasta `database/` ou conforme a estrutura combinada. Não sobrescrever o POM nem código dos colegas. Revisar o diff, executar testes e abrir PR para a branch acordada. Não publicar dumps reais, hashes, senhas ou arquivos .env.
+Criar uma branch própria a partir da branch de desenvolvimento definida pelo grupo (ex.: `feature/database`). Adicionar apenas os arquivos desta entrega em uma pasta `database/` ou conforme a estrutura combinada. Não sobrescrever o POM nem código dos colegas. Executar testes e abrir PR para a branch acordada. Não publicar hashes, senhas ou arquivos .env.
 
 ## Compatibilidade e alterações
 
